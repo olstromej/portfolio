@@ -17,7 +17,9 @@ Open [http://localhost:3000/portfolio/](http://localhost:3000/portfolio/).
 npm run build
 ```
 
-The static site is written to `out/`.
+The static site is written to `out/` with `basePath` `/portfolio`, which is what GitHub Pages needs.
+
+Netlify builds run on Node 22 (see `.node-version`) without that prefix, because those previews are served from the site root.
 
 ## Deploy
 
