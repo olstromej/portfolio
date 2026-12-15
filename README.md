@@ -1,6 +1,8 @@
 # Edward Olstrom | Portfolio
 
-Personal portfolio for Edward Olstrom. The site is a Next.js static export.
+Personal portfolio for Edward Olstrom. Production is Netlify, served from the site root.
+
+https://edwardolstrom-portfolio.netlify.app
 
 ## Develop
 
@@ -9,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000/portfolio/](http://localhost:3000/portfolio/).
+Open [http://localhost:3000/](http://localhost:3000/).
 
 ## Build
 
@@ -17,12 +19,8 @@ Open [http://localhost:3000/portfolio/](http://localhost:3000/portfolio/).
 npm run build
 ```
 
-The static site is written to `out/` with `basePath` `/portfolio`, which is what GitHub Pages needs.
+Netlify runs that command with Node 22 (`.node-version`) and publishes with the Next.js runtime. There is no `/portfolio` base path.
 
-Netlify builds run on Node 22 (see `.node-version`) without that prefix, because those previews are served from the site root.
+## GitHub Pages
 
-## Deploy
-
-Pushes to `main` run `.github/workflows/pages.yml`, which publishes the export to GitHub Pages.
-
-https://olstromej.github.io/portfolio/
+`.github/workflows/pages.yml` can still publish a static export to GitHub Pages. That workflow sets `GITHUB_PAGES=true`, which is the only build that uses `basePath` `/portfolio`. Netlify does not set that variable.
