@@ -1,57 +1,17 @@
 import { useEffect, useState } from "react";
+import { publicPath } from "../basePath";
+import projects from "../projects";
 import { dataImage } from "../utilits";
 
 const Modalbox = ({ close, value }) => {
-  const data = [
-    {
-      name: "Connect Four",
-      tag: "Javascript, HMTL",
-      desc: [
-        { p: "A Connect Four game with built-in CSS animation that allows a user to reset after a game has been won. Built with Javascript, HTML, CSS, Flexbox" }
-    
-      ]
-
-    },
-    {
-      name: "JSON API Project",
-      tag: "express, mongoose",
-      desc: [
-        { p: "   A JSON API built from the ground up using mongoose and express. This JSON API has complete CRUD functionality with RESTful routes. Deployed to Railway." },
-      
-      ]
-
-    },
-    {
-      name: "React Application",
-      tag: "react, axios", 
-      desc: [
-        { p: "Built a Tab and Modal UI pattern application in React and integrated two separate APIS. Built with React, Axios, CSS, JavaScript, Node-fetch."}
-      ]
-
-    },
-    {
-      name: "Mern React",
-      tag: "crud, react",
-      desc: [
-        { p: "This project was built with React and is a front end to one of my classmates deployed API and has partial CRUD functionality that gives a user the ability to create, read, and delete." },
-     
-      ]
-
-    },
-    {
-      name: "MERN Stack Group Project",
-      tag: "react, full crud",
-      desc: [
-        { p: "Group project workout application using full stack mongo/express/react/node application." }
-      ]
-
-    }
-  ];
-
   const [index, setIndex] = useState(value);
+  const last = projects.length;
+
   useEffect(() => {
     dataImage();
   }, [index]);
+
+  const project = projects[index - 1];
 
   return (
     <div className="resumo_fn_modalbox opened">
@@ -62,6 +22,7 @@ const Modalbox = ({ close, value }) => {
           e.preventDefault();
           close(false);
         }}
+        aria-label="Close"
       />
       <div className="box_inner">
         <a
@@ -71,41 +32,67 @@ const Modalbox = ({ close, value }) => {
             e.preventDefault();
             close(false);
           }}
+          aria-label="Close"
         >
           <span />
         </a>
         <div className="modal_content">
           <div className="modal_in">
-            {data.map(
-              (d, i) =>
-                i + 1 == index && (
-                  <div key={i}>
-                    <p className="fn__cat">{d.tag}</p>
-                    <h3 className="fn__title">{d.name}</h3>
-                    <div className="img_holder">
-                      <img src="/img/thumb/square.jpg" alt="" />
+            {project && (
+              <div>
+                <p className="fn__cat">{project.tag}</p>
+                <h3 className="fn__title">{project.name}</h3>
+                <div className="img_holder">
+                  {project.image ? (
+                    <>
+                      <img
+                        src={publicPath("img/thumb/square.jpg")}
+                        alt={`${project.name} screenshot`}
+                      />
                       <div
                         className="abs_img"
-                        data-bg-img={`/img/portfolio/${index}.jpg`}
+                        data-bg-img={publicPath(project.image)}
                       />
-                    </div>
-                    {d.desc.map((des,i) => (
-                      <p key={i} className="fn__desc">
-                        {des.p}
-                      </p>
-                    ))}
-                  </div>
-                )
+                    </>
+                  ) : (
+                    <>
+                      <img src={publicPath("img/thumb/square.jpg")} alt="" />
+                      <div className="abs_img project_placeholder">
+                        {project.name}
+                      </div>
+                    </>
+                  )}
+                </div>
+                <p className="fn__desc">{project.desc}</p>
+                <p className="modal_links">
+                  <a
+                    href={project.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub repository
+                  </a>
+                  {project.demo && (
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Live demo
+                    </a>
+                  )}
+                </p>
+              </div>
             )}
           </div>
 
-          <div className="fn__nav" data-from="portfolio" data-index="1">
+          <div className="fn__nav" data-from="portfolio" data-index={index}>
             <a
               href="#"
               className="prev"
               onClick={(e) => {
                 e.preventDefault();
-                setIndex(index == 1 ? 5 : index - 1);
+                setIndex(index === 1 ? last : index - 1);
               }}
             >
               <span className="text">Prev</span>
@@ -118,7 +105,7 @@ const Modalbox = ({ close, value }) => {
               className="next"
               onClick={(e) => {
                 e.preventDefault();
-                setIndex(index == 5 ? 1 : index + 1);
+                setIndex(index === last ? 1 : index + 1);
               }}
             >
               <span className="text">Next</span>

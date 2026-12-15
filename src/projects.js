@@ -1,0 +1,60 @@
+const projects = [
+  {
+    name: "Connect Four",
+    tag: "JavaScript, HTML, CSS",
+    image: "img/projects/connect-four.jpg",
+    repo: "https://github.com/olstromej/Connect_Four",
+    demo: "https://olstromej.github.io/Connect_Four/",
+    desc: "A Connect Four game with built-in CSS animation that allows a user to reset after a game has been won. Built with Javascript, HTML, CSS, Flexbox.",
+  },
+  {
+    name: "JSON API",
+    tag: "Mongoose, Express, API, CRUD",
+    image: "img/projects/json-api.jpg",
+    repo: "https://github.com/olstromej/API_Project2",
+    demo: null,
+    desc: "A JSON API built from the ground up using mongoose and express. This JSON API has complete CRUD functionality with RESTful routes.",
+  },
+  {
+    name: "Harry Potter React App",
+    tag: "React, Axios, Node-fetch",
+    image: "img/projects/harry-potter.jpg",
+    repo: "https://github.com/olstromej/api-pattern-project2",
+    demo: "https://capable-shortbread-fd236c.netlify.app",
+    desc: "Built a tab and modal UI pattern application in React and integrated two separate Harry Potter APIs. Built with React, Axios, CSS, JavaScript, Node-fetch.",
+  },
+  {
+    name: "MERN React",
+    tag: "React, CRUD, API",
+    image: "img/projects/mern-react.jpg",
+    repo: "https://github.com/olstromej/Mern-React",
+    demo: null,
+    desc: "This project was built with React and is a front end to one of my classmates deployed API and has partial CRUD functionality that gives a user the ability to create, read, and delete.",
+  },
+  {
+    name: "MERN Stack Group Project",
+    tag: "React, full stack",
+    image: "img/projects/group-fitness.jpg",
+    repo: "https://github.com/Kan5661/unit-3",
+    demo: null,
+    desc: "Group project workout application using full stack mongo/express/react/node application.",
+  },
+  {
+    name: "gaming-status-discord",
+    tag: "Python",
+    image: null,
+    repo: "https://github.com/olstromej/gaming-status-discord",
+    demo: null,
+    desc: "A Python module that checks public status pages like PSN and Steam and answers whether a gaming service is down, with caching and tests.",
+  },
+  {
+    name: "shift-code-monitor",
+    tag: "Python",
+    image: null,
+    repo: "https://github.com/olstromej/shift-code-monitor",
+    demo: null,
+    desc: "Watches Borderlands-related Twitter accounts for SHiFT codes and posts new ones to Discord via webhooks. Runs locally or on GitHub Actions.",
+  },
+];
+
+export default projects;

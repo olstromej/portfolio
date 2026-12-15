@@ -14,7 +14,8 @@ const Layout = ({ children }) => {
     customCursor();
     aTagClick();
     window.addEventListener("scroll", sticky);
-  });
+    return () => window.removeEventListener("scroll", sticky);
+  }, []);
   const triggerMenu = () => {
     setTrigger(!trigger);
     document.querySelector(".resumo_fn_wrapper").classList.toggle("nav-opened");
@@ -22,7 +23,7 @@ const Layout = ({ children }) => {
   return (
     <Fragment>
       <Head>
-        <title>Resumo Home | Personal Portfolio React NextJS Template</title>
+        <title>Edward Olstrom | Portfolio</title>
       </Head>
       <div className="resumo_fn_wrapper">
         {/* MODALBOX */}

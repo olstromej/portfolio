@@ -1,8 +1,15 @@
 const Triggger = ({ open }) => {
   return (
-    <a href="#" className="menu_trigger">
+    <a
+      href="#"
+      className="menu_trigger"
+      onClick={(event) => {
+        event.preventDefault();
+        open();
+      }}
+    >
       <span className="text">Menu</span>
-      <span className="hamb" onClick={() => open()}>
+      <span className="hamb">
         <span />
         <span />
         <span />
