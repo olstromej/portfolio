@@ -1,10 +1,12 @@
 import { useEffect } from "react";
+import { publicPath } from "../basePath";
 
 const PanelContent = () => {
 
   useEffect(() => {
-    const Typed = require("typed.js");
-    new Typed(".animated_title", {
+    const typedModule = require("typed.js");
+    const Typed = typedModule.default || typedModule;
+    const typed = new Typed(".animated_title", {
       strings: ["Edward Olstrom", "Systems Engineer", "Software Engineer", "Web Developer"],
       loop: true,
       smartBackspace: false,
@@ -12,6 +14,7 @@ const PanelContent = () => {
       startDelay: 700,
       backDelay: 3e3,
     });
+    return () => typed.destroy();
   }, []);
 
   return (
@@ -20,8 +23,13 @@ const PanelContent = () => {
         <div className="border1" />
         <div className="border2" />
         <div className="img_holder">
-          <img src="img/thumb/square.jpg" alt="image" />
-          <div className="abs_img" data-bg-img="https://i.imgur.com/jydoQMr.jpg" />
+          <img src={publicPath("img/thumb/square.jpg")} alt="" />
+          <div
+            className="abs_img"
+            data-bg-img={publicPath("img/profile.jpg")}
+            role="img"
+            aria-label="Portrait of Edward Olstrom"
+          />
         </div>
         <div className="title_holder">
           <h5>Hi There! I am</h5>

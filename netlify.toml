@@ -1,0 +1,4 @@
+# The site was pinned to Node 16. Next.js 16 needs Node 20.9 or newer.
+# .node-version and NODE_VERSION both override that pin.
+[build.environment]
+  NODE_VERSION = "22"

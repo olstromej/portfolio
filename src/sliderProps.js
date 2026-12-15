@@ -1,12 +1,7 @@
-import SwiperCore, {
-  Autoplay,
-  EffectFade,
-  Navigation,
-  Pagination,
-} from "swiper";
-SwiperCore.use([Pagination, Navigation, Autoplay, EffectFade]);
+import { Autoplay, Navigation } from "swiper/modules";
 
 export const portfolioSliderProps = {
+  modules: [Navigation, Autoplay],
   slidesPerView: 1,
   loop: true,
   spaceBetween: 30,
@@ -16,8 +11,8 @@ export const portfolioSliderProps = {
     disableOnInteraction: false,
   },
   navigation: {
-    nextEl: ".next",
-    prevEl: ".prev",
+    nextEl: "#portfolio .my__nav .next",
+    prevEl: "#portfolio .my__nav .prev",
   },
   breakpoints: {
     480: {
@@ -26,19 +21,5 @@ export const portfolioSliderProps = {
     1400: {
       slidesPerView: 3,
     },
-  },
-};
-export const customersSliderProps = {
-  slidesPerView: 1,
-  loop: true,
-  spaceBetween: 30,
-  speed: 1000,
-  autoplay: {
-    delay: 2500,
-    disableOnInteraction: false,
-  },
-  navigation: {
-    nextEl: ".next",
-    prevEl: ".prev",
   },
 };
