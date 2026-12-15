@@ -1,5 +1,5 @@
-const onNetlify = process.env.NETLIFY === "true" && process.env.GITHUB_PAGES !== "true";
-const basePath = onNetlify ? "" : "/portfolio";
+const githubPages = process.env.GITHUB_PAGES === "true";
+const basePath = githubPages ? "/portfolio" : "";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -9,15 +9,15 @@ const nextConfig = {
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,
   },
-  // GitHub Pages serves this repo at /portfolio. Netlify previews are served
-  // from the site root, so they use a normal Next.js build without that prefix.
-  ...(onNetlify
-    ? {}
-    : {
+  // Production is Netlify at the site root. The GitHub Pages workflow opts
+  // into a static export under /portfolio and does not run on Netlify.
+  ...(githubPages
+    ? {
         output: "export",
         basePath,
         trailingSlash: true,
-      }),
+      }
+    : {}),
 };
 
 module.exports = nextConfig;
