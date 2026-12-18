@@ -8,16 +8,9 @@ const Index = () => {
   return (
     <Layout>
       <Home />
-      {/* /Home Section */}
-      {/* About Section */}
       <About />
-      {/* /About Section */}
-      {/* Portfolio Section */}
       <Portfolio />
-      {/* /Portfolio Section */}
-      {/* Services Section */}
       <Contact />
-      {/* /Contact Section */}
     </Layout>
   );
 };
