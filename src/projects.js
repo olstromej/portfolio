@@ -2,7 +2,7 @@ const projects = [
   {
     name: "Gaming Status Discord",
     tag: "Python",
-    image: null,
+    image: "img/projects/gaming-status-discord.webp",
     repo: "https://github.com/olstromej/gaming-status-discord",
     demo: null,
     desc: "A Python module that checks public status pages, including PSN and Steam, and reports whether a gaming service is down. Includes caching and tests.",
@@ -10,7 +10,7 @@ const projects = [
   {
     name: "Shift Code Monitor",
     tag: "Python",
-    image: null,
+    image: "img/projects/shift-code-monitor.webp",
     repo: "https://github.com/olstromej/shift-code-monitor",
     demo: null,
     desc: "Watches Borderlands-related Twitter accounts for SHiFT codes and posts new codes to Discord through webhooks. Runs locally or on GitHub Actions.",
