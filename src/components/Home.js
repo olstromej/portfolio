@@ -8,9 +8,9 @@ const Home = () => {
             <h1 className="title">Edward Olstrom</h1>
             <p className="desc">
               I support high-reliability financial and enterprise messaging
-              and file-transfer infrastructure: automation scripting,
-              cross-team and client integration testing, and 24/7 production
-              incident response.
+              and file-transfer infrastructure: scripts for message routing
+              and file transfers, cross-team and client integration testing,
+              and 24/7 production incident response.
             </p>
             <ul className="hero_facts">
               <li>Fidelity Investments, June 2023 to present</li>

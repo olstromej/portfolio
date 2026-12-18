@@ -15,7 +15,7 @@ const skillGroups = [
   {
     label: "Systems",
     items: [
-      "Automation scripting",
+      "Shell & Python scripting",
       "Production incident response",
       "Integration testing",
       "Troubleshooting",
@@ -35,6 +35,7 @@ const skillGroups = [
       "MongoDB",
       "REST APIs",
       "Git & GitHub",
+      "GitHub Copilot & AI-assisted development",
     ],
   },
 ];
@@ -59,8 +60,10 @@ const About = () => {
               responsible for crews, vessel maintenance, training, and
               search-and-rescue. After General Assembly&apos;s software
               engineering immersive in New York City, I joined Fidelity
-              Investments as an L3 systems engineer. I also hold an MBA and an
-              MS in Cybersecurity from Saint Leo University.
+              Investments as an L3 systems engineer. I use GitHub Copilot and
+              AI-assisted development workflows when writing and reviewing
+              scripts. I also hold an MBA and an MS in Cybersecurity from
+              Saint Leo University.
             </p>
           </div>
           <div className="resumo_fn_about_info">
@@ -165,7 +168,7 @@ const About = () => {
                             messaging and file-transfer infrastructure.
                           </li>
                           <li>
-                            Write automation for file and queue-based transfers,
+                            Use scripts to support file and queue-based transfers,
                             message routing, and integration.
                           </li>
                           <li>
