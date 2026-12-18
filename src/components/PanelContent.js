@@ -10,8 +10,8 @@ const PanelContent = () => {
           <img
             src={publicPath("img/profile.jpg")}
             alt="Portrait of Edward Olstrom"
-            width="460"
-            height="460"
+            width="400"
+            height="400"
           />
         </div>
         <div className="title_holder">
